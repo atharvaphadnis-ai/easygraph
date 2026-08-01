@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EasyGraph — Data Visualized, Simplified</title>
+    <meta
+      name="description"
+      content="EasyGraph turns CSV, XLSX or typed data into clean animated bar, line and pie charts you can export as PNG."
+    />
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <!-- Header is injected by components/header.js -->
+    <div id="header-root"></div>
+
+    <main class="container">
+      <section class="hero">
+        <h1 class="hero__title">Turn raw data into <span class="grad">beautiful charts</span></h1>
+        <p class="hero__sub">Upload a CSV or Excel file, or type your data. Pick a chart. Done.</p>
+      </section>
+
+      <div class="grid">
+        <!-- ---------- Input card ---------- -->
+        <section class="card">
+          <h2 class="card__title">
+            <img src="assets/icons/upload.svg" alt="" class="icon" /> Data input
+          </h2>
+
+          <div id="dropzone" class="dropzone" tabindex="0" role="button"
+               aria-label="Upload a CSV or XLSX file">
+            <img src="assets/icons/upload.svg" alt="" class="dropzone__icon" />
+            <p class="dropzone__text"><strong>Click to upload</strong> or drag &amp; drop</p>
+            <p class="dropzone__hint">.csv or .xlsx — first column labels, second column values</p>
+            <input id="fileInput" type="file" accept=".csv,.xlsx,.xls" hidden />
+          </div>
+
+          <div class="divider"><span>or type it</span></div>
+
+          <label class="label" for="manualInput">Manual data (Label,Value per line)</label>
+          <textarea id="manualInput" class="textarea" spellcheck="false"
+                    placeholder="Label,Value&#10;A,10&#10;B,20&#10;C,35"></textarea>
+
+          <div class="row">
+            <div class="field">
+              <label class="label" for="chartType">Chart type</label>
+              <select id="chartType" class="select">
+                <option value="bar">Bar</option>
+                <option value="line">Line</option>
+                <option value="pie">Pie</option>
+              </select>
+            </div>
+            <button id="generateBtn" class="btn btn--primary">Generate graph</button>
+          </div>
+
+          <div class="row row--end">
+            <button id="sampleBtn" class="btn btn--ghost">Load sample data</button>
+            <button id="clearBtn" class="btn btn--ghost">Clear</button>
+          </div>
+
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+          <div id="loader" class="loader" hidden><span class="spinner"></span> Processing file…</div>
+        </section>
+
+        <!-- ---------- Chart card ---------- -->
+        <section class="card">
+          <div class="card__head">
+            <h2 class="card__title">Chart</h2>
+            <button id="downloadBtn" class="btn btn--soft" disabled>
+              <img src="assets/icons/download.svg" alt="" class="icon" /> Download PNG
+            </button>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartCanvas" aria-label="Generated chart" role="img"></canvas>
+            <p id="chartEmpty" class="empty">No chart yet — add some data and hit Generate.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ---------- Preview table ---------- -->
+      <section id="previewCard" class="card" hidden>
+        <h2 class="card__title">Data preview <span id="rowCount" class="badge"></span></h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>#</th><th>Label</th><th>Value</th></tr>
+            </thead>
+            <tbody id="previewBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer is injected by components/footer.js -->
+    <div id="footer-root"></div>
+
+    <!-- Local libraries -->
+    <script src="libs/chart.min.js"></script>
+    <script src="libs/xlsx.full.min.js"></script>
+
+    <!-- App code -->
+    <script src="components/header.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="src/utils.js"></script>
+    <script src="src/script.js"></script>
+  </body>
+</html>
