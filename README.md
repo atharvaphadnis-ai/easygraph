@@ -110,6 +110,10 @@ npm run dev
 
 ---
 
+## Overview 
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/8db4c33a-89a7-4cef-9a68-f33077f15abf" />
+
+
 ## 🎯 Example Input Format
 
 ```csv
