@@ -1,0 +1,16 @@
+{
+  "name": "easygraph",
+  "version": "1.0.0",
+  "description": "EasyGraph — turn CSV, XLSX or typed data into clean animated charts. Data · Visualized · Simplified.",
+  "private": true,
+  "scripts": {
+    "dev": "live-server",
+    "start": "live-server"
+  },
+  "keywords": ["charts", "csv", "xlsx", "chart.js", "data-visualization"],
+  "author": "Atharva Phadnis",
+  "license": "MIT",
+  "dependencies": {
+    "live-server": "^1.2.2"
+  }
+}
